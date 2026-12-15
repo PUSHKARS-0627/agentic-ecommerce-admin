@@ -47,7 +47,7 @@ export function AiAssistantPage() {
   const fileInputRef = useRef(null);
   const bottomRef = useRef(null);
 
-  const [status, setStatus] = useState({ configured: true, model: 'gemini-2.5-flash' });
+  const [status, setStatus] = useState({ configured: true, model: 'gemini-3.5-flash-lite' });
   const [prompt, setPrompt] = useState('');
   const [attachedFile, setAttachedFile] = useState(null);
   const [messages, setMessages] = useState([]);

@@ -72,7 +72,7 @@ Copy `.env.example` to `.env` (or create `.env` inside `backend/`, `mcp-server/`
 MONGODB_URI=mongodb://127.0.0.1:27017/agentic_ecommerce
 JWT_SECRET=replace_with_a_strong_random_secret_min_32_chars
 GEMINI_API_KEY=your_google_gemini_api_key_here
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 PORT=5000
 FRONTEND_URL=http://localhost:5173
 
@@ -191,7 +191,7 @@ curl -H "X-API-Key: agk_your_key" http://localhost:5000/api/agent/inventory/low-
   "mcpServers": {
     "agentic-ecommerce": {
       "type": "streamable-http",
-      "url": "http://localhost:3001/mcp",
+      "url": "https://agentic-ecommerce-mcp-ak8z.onrender.com/mcp",
       "headers": {
         "X-API-Key": "agk_your_agent_api_key_here"
       }
@@ -218,13 +218,13 @@ Use the included `render.yaml` Blueprint or create two Web Services:
 2. Framework preset: `Vite`. Build command: `npm run build`. Output directory: `dist`. (`frontend/vercel.json` handles SPA routing.)
 3. Set environment variable `VITE_API_URL` to your deployed Render backend URL.
 
-### Live Deployment URLs (Update After Final Cloud Provisioning)
-- **Admin Application (Vercel):** `[ACTUAL VERCEL URL]`
-- **Backend API (Render):** `[ACTUAL RENDER BACKEND URL]`
-- **Backend Health:** `[ACTUAL RENDER BACKEND URL]/api/health`
-- **Agent JSON API Base:** `[ACTUAL RENDER BACKEND URL]/api/agent`
-- **MCP Server (Render):** `[ACTUAL RENDER MCP URL]/mcp`
-- **MCP Health:** `[ACTUAL RENDER MCP URL]/health`
+### Live Deployment URLs
+- **Admin Application (Vercel):** https://agentic-ecommerce-admin-nu.vercel.app
+- **Backend API (Render):** https://agentic-ecommerce-backend-qulf.onrender.com
+- **Backend Health:** https://agentic-ecommerce-backend-qulf.onrender.com/api/health
+- **Agent JSON API Base:** https://agentic-ecommerce-backend-qulf.onrender.com/api/agent
+- **MCP Server (Render):** https://agentic-ecommerce-mcp-ak8z.onrender.com/mcp
+- **MCP Health:** https://agentic-ecommerce-mcp-ak8z.onrender.com/health
 
 ---
 

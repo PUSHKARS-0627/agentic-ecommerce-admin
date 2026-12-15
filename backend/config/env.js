@@ -12,7 +12,7 @@ export const env = {
   jwtSecret: process.env.JWT_SECRET || 'dev_insecure_change_me_before_production_32chars',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   geminiApiKey: process.env.GEMINI_API_KEY || '',
-  geminiModel: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+  geminiModel: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
   frontendUrls: (process.env.FRONTEND_URL || 'http://localhost:5173,http://localhost:5000')
     .split(',')
     .map((u) => u.trim().replace(/\/+$/, ''))
