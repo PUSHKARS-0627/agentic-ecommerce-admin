@@ -12,7 +12,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
-const MCP_PORT = Number(process.env.MCP_PORT || process.env.PORT) || 3001;
+const MCP_PORT = Number(process.env.PORT || process.env.MCP_PORT) || 3001;
 const BACKEND_API_URL = process.env.BACKEND_API_URL || 'http://localhost:5000';
 const DEFAULT_AGENT_API_KEY = process.env.AGENT_API_KEY || '';
 

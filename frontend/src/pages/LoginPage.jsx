@@ -11,19 +11,16 @@ const DEMO_ACCOUNTS = [
   {
     label: 'Admin',
     email: 'admin@athleticdemo.com',
-    pass: 'Admin@123',
     note: 'Full CRUD, users, AI agents',
   },
   {
     label: 'Inventory Manager',
     email: 'inventory@athleticdemo.com',
-    pass: 'Inventory@123',
     note: 'Stock & Excel import/export',
   },
   {
     label: 'Analyst',
     email: 'analyst@athleticdemo.com',
-    pass: 'Analyst@123',
     note: 'Read-only analytics & reports',
   },
 ];
@@ -58,7 +55,7 @@ export function LoginPage() {
 
   const fillDemo = (acct) => {
     setEmail(acct.email);
-    setPassword(acct.pass);
+    setPassword('');
     setError('');
   };
 

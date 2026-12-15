@@ -4,6 +4,9 @@
   "description": "Backend API for Agentic E-Commerce Admin & Inventory Management System",
   "main": "server.js",
   "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",

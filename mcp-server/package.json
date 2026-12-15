@@ -4,6 +4,9 @@
   "description": "MCP Server for Agentic E-Commerce Admin & Inventory Management System",
   "main": "dist/index.js",
   "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",

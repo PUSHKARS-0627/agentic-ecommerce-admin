@@ -27,10 +27,11 @@ app.use(
   cors({
     origin(origin, callback) {
       if (!origin) return callback(null, true);
-      if (env.frontendUrls.includes('*') || env.frontendUrls.includes(origin)) {
+      const normalizedOrigin = origin.replace(/\/+$/, '');
+      if (env.frontendUrls.includes('*') || env.frontendUrls.includes(normalizedOrigin)) {
         return callback(null, true);
       }
-      if (env.nodeEnv !== 'production' && origin.startsWith('http://localhost:')) {
+      if (env.nodeEnv !== 'production' && normalizedOrigin.startsWith('http://localhost:')) {
         return callback(null, true);
       }
       return callback(new Error(`CORS origin denied: ${origin}`));

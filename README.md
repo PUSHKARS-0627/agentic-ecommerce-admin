@@ -131,13 +131,15 @@ npm run dev
 
 ---
 
-## Demo Login Credentials
+## Demo Account Roles
 
-| Role | Email | Password | Permissions |
-| --- | --- | --- | --- |
-| Admin | `admin@athleticdemo.com` | `Admin@123` | Full access (CRUD, inventory, sales, users, AI agents) |
-| Inventory Manager | `inventory@athleticdemo.com` | `Inventory@123` | View catalog/sales, adjust stock, upload/download Excel |
-| Analyst | `analyst@athleticdemo.com` | `Analyst@123` | Read-only dashboards, products, sales, and exports |
+Seeded accounts are created idempotently via `backend/scripts/seed.js` (credentials configured via `SEED_ADMIN_PASSWORD`, `SEED_INVENTORY_PASSWORD`, and `SEED_ANALYST_PASSWORD` during database seeding; passwords are omitted from this public repository):
+
+| Role | Email | Permissions |
+| --- | --- | --- |
+| Admin | `admin@athleticdemo.com` | Full access (CRUD, inventory, sales, users, AI agents) |
+| Inventory Manager | `inventory@athleticdemo.com` | View catalog/sales, adjust stock, upload/download Excel |
+| Analyst | `analyst@athleticdemo.com` | Read-only dashboards, products, sales, and exports |
 
 ---
 
@@ -216,10 +218,13 @@ Use the included `render.yaml` Blueprint or create two Web Services:
 2. Framework preset: `Vite`. Build command: `npm run build`. Output directory: `dist`. (`frontend/vercel.json` handles SPA routing.)
 3. Set environment variable `VITE_API_URL` to your deployed Render backend URL.
 
-### Live Deployment Links (Placeholders)
-- **Frontend (Vercel):** `https://your-vercel-app.vercel.app`
-- **Backend API (Render):** `https://your-backend-api.onrender.com`
-- **MCP Server (Render):** `https://your-mcp-server.onrender.com/mcp`
+### Live Deployment URLs (Update After Final Cloud Provisioning)
+- **Admin Application (Vercel):** `[ACTUAL VERCEL URL]`
+- **Backend API (Render):** `[ACTUAL RENDER BACKEND URL]`
+- **Backend Health:** `[ACTUAL RENDER BACKEND URL]/api/health`
+- **Agent JSON API Base:** `[ACTUAL RENDER BACKEND URL]/api/agent`
+- **MCP Server (Render):** `[ACTUAL RENDER MCP URL]/mcp`
+- **MCP Health:** `[ACTUAL RENDER MCP URL]/health`
 
 ---
 
