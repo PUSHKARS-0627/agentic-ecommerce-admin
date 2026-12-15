@@ -2,6 +2,7 @@ services:
   - type: web
     name: agentic-ecommerce-backend
     runtime: node
+    plan: free
     rootDir: backend
     buildCommand: npm install
     startCommand: npm start
@@ -21,6 +22,7 @@ services:
   - type: web
     name: agentic-ecommerce-mcp
     runtime: node
+    plan: free
     rootDir: mcp-server
     buildCommand: npm install && npm run build
     startCommand: npm start
