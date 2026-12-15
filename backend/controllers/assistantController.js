@@ -208,19 +208,20 @@ async function executeOperation({ operation, params, user, file, confirmed }) {
 
     case 'update_stock': {
       const target = await resolveTargetProduct(params);
-      if (params.quantity === undefined) {
+      const qty = params.quantity ?? params.stockQuantity;
+      if (qty === undefined) {
         throw new ApiError(400, 'Please specify the stock quantity to set or adjust.');
       }
 
       const mode = params.mode || 'set';
       const isConsequential =
-        (mode === 'delta' && params.quantity < 0) ||
-        (mode === 'set' && params.quantity < target.stockQuantity) ||
-        Math.abs(params.quantity) >= 50;
+        (mode === 'delta' && qty < 0) ||
+        (mode === 'set' && qty < target.stockQuantity) ||
+        Math.abs(qty) >= 50;
 
       if (isConsequential && !confirmed) {
         const projected =
-          mode === 'set' ? params.quantity : target.stockQuantity + params.quantity;
+          mode === 'set' ? qty : target.stockQuantity + qty;
         return {
           status: 'confirmation_required',
           operation,
@@ -229,6 +230,7 @@ async function executeOperation({ operation, params, user, file, confirmed }) {
             operation,
             params: {
               ...params,
+              quantity: qty,
               productId: target._id.toString(),
               sku: target.sku,
               mode,
@@ -248,7 +250,7 @@ async function executeOperation({ operation, params, user, file, confirmed }) {
         productId: target._id.toString(),
         size: params.size,
         mode,
-        quantity: params.quantity,
+        quantity: qty,
         reason: params.reason || 'AI Assistant stock adjustment',
         actor,
       });
